@@ -1,0 +1,583 @@
+/* ==========================================================================
+   EL-GEORGE CONTRACTORS — PRODUCTION RESPONSIVE ENGINE (queries.css)
+   Aesthetic: Seamless Multi-Device Fluidity (320px to 4K Ultra-Wide)
+   ========================================================================== */
+
+/* ── Global Text Wrap & Layout Guard ────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ── 1. LARGE DESKTOPS & 4K SCREENS (Min-width: 1440px) ─────────────────── */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1360px;
+  }
+  
+  .hero-section {
+    min-height: 85vh;
+  }
+}
+
+/* ── 2. DESKTOPS & LAPTOPS (Max-width: 1200px) ──────────────────────────── */
+@media (max-width: 1200px) {
+  .site-header .container.nav-container {
+    padding-left: clamp(20px, 3vw, 36px);
+    padding-right: clamp(20px, 3vw, 36px);
+  }
+
+  .nav-menu {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 0.84rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  }
+}
+
+/* ── 3. HEADER & NAVIGATION TOGGLE SWITCH BREAKPOINT (Max-width: 1180px) ── */
+@media (max-width: 1180px) {
+  :root {
+    --header-height: 76px;
+  }
+
+  /* Desktop Navigation hides gracefully */
+  .nav-menu,
+  .nav-phone {
+    display: none !important;
+  }
+
+  .nav-right-group {
+    gap: 14px;
+  }
+
+  /* Mobile Toggle Drawer Hamburger activates cleanly */
+  .mobile-toggle {
+    display: flex !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+}
+
+/* ── 4. TABLETS LANDSCAPE & MEDIUM SCREENS (Max-width: 992px) ───────────── */
+@media (max-width: 992px) {
+  /* Stacking multi-column layouts */
+  .comparison-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .founder-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .founder-img-card {
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .estimator-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+
+/* ── 5. TABLETS PORTRAIT & LARGE MOBILES (Max-width: 768px) ─────────────── */
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 20px;
+  }
+
+  .top-bar {
+    display: none; /* Streamline mobile viewport */
+  }
+
+  .nav-actions .btn-sm {
+    display: none; /* Full CTA accessible inside mobile drawer */
+  }
+
+  .hero-section {
+    padding-top: clamp(50px, 8vh, 85px);
+    padding-bottom: clamp(60px, 8vh, 85px);
+    background-attachment: scroll; /* Fixes iOS Safari background-attachment bug */
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 6.5vw, 3rem);
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-stat-item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-filter-tabs {
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
+  .timeline-stepper::before {
+    left: 20px;
+  }
+
+  .timeline-phase-item {
+    grid-template-columns: 42px 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .timeline-phase-num {
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+  }
+
+  .timeline-phase-content {
+    padding: 20px 18px;
+  }
+
+  .founder-values-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .districts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .floating-whatsapp-pill {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .floating-whatsapp-pill span {
+    display: none; /* Show sleek icon badge on mobile */
+  }
+
+  .floating-whatsapp-pill svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ── 6. STANDARD MOBILES (Max-width: 480px) ──────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --container-pad: 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-lg {
+    padding: 14px 22px;
+    font-size: 0.96rem;
+  }
+
+  .section-badge {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .comparison-card {
+    padding: 20px 16px;
+  }
+
+  .comparison-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .comparison-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .comparison-title h3 {
+    font-size: 1.15rem;
+  }
+
+  .service-card {
+    padding: 24px 18px;
+  }
+
+  .service-icon-box {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  .service-icon-box svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .service-card-title {
+    font-size: 1.2rem;
+  }
+
+  .service-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .portfolio-content {
+    padding: 18px 16px;
+  }
+
+  .portfolio-meta-title {
+    font-size: 1.15rem;
+  }
+
+  .portfolio-spec-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .portfolio-cta-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeline-stepper::before {
+    left: 18px;
+  }
+
+  .timeline-phase-item {
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+  }
+
+  .timeline-phase-num {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+
+  .timeline-phase-content {
+    padding: 16px 14px;
+  }
+
+  .phase-title {
+    font-size: 1.08rem;
+  }
+
+  .estimator-card {
+    padding: 20px 14px;
+  }
+
+  .estimator-output-panel {
+    padding: 18px 14px;
+  }
+
+  .output-metric-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+  }
+
+  .output-metric-val {
+    font-size: 0.9rem !important;
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+
+  .founder-placeholder-card {
+    min-height: 320px;
+    padding: 24px 16px 76px 16px;
+  }
+
+  .founder-handle-pill {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .founder-quote-box {
+    padding: 16px 18px;
+  }
+
+  .faq-trigger {
+    padding: 16px 16px;
+    font-size: 0.95rem;
+    gap: 12px;
+  }
+
+  .faq-panel {
+    padding: 0 16px;
+  }
+
+  .faq-panel-inner {
+    padding-bottom: 18px;
+    font-size: 0.9rem;
+  }
+
+  .booking-form-box {
+    padding: 20px 16px;
+  }
+
+  .booking-info {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .booking-social-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .booking-social-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-direct-card {
+    padding: 16px 12px;
+  }
+
+  .contact-direct-item a {
+    font-size: 0.92rem;
+  }
+}
+
+/* ── 7. COMPACT MOBILES (Max-width: 375px: iPhone 12/13 Mini, SE 2/3) ─────── */
+@media (max-width: 375px) {
+  :root {
+    --container-pad: 14px;
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+  }
+
+  .brand-logo-img {
+    height: 38px;
+  }
+
+  .mobile-drawer {
+    width: 90vw;
+    padding: 75px 16px 30px 16px;
+  }
+
+  .mobile-nav-link {
+    font-size: 1rem;
+    padding: 6px 0;
+  }
+
+  .mobile-drawer-footer .btn {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  .pill-selector-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .spec-value {
+    font-size: 0.8rem;
+  }
+}
+
+/* ── 8. ULTRA-COMPACT MOBILES (Max-width: 320px: iPhone SE 1st Gen) ───────── */
+@media (max-width: 320px) {
+  :root {
+    --container-pad: 10px;
+  }
+
+  .brand-title {
+    font-size: 0.92rem;
+  }
+
+  .brand-logo-img {
+    height: 34px;
+  }
+
+  .mobile-drawer {
+    width: 94vw;
+    padding: 70px 12px 24px 12px;
+  }
+
+  .mobile-nav-link {
+    font-size: 0.92rem;
+    padding: 5px 0;
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .section-badge {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+  }
+
+  .comparison-card {
+    padding: 16px 12px;
+  }
+
+  .service-card {
+    padding: 18px 12px;
+  }
+
+  .portfolio-content {
+    padding: 14px 12px;
+  }
+
+  .portfolio-spec-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .timeline-phase-item {
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+  }
+
+  .timeline-phase-num {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  .timeline-phase-content {
+    padding: 14px 10px;
+  }
+
+  .estimator-card {
+    padding: 16px 10px;
+  }
+
+  .booking-form-box {
+    padding: 16px 10px;
+  }
+
+  .contact-direct-card {
+    padding: 12px 10px;
+  }
+
+  .contact-direct-item {
+    gap: 8px;
+  }
+
+  .contact-direct-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-trigger {
+    padding: 14px 10px;
+    font-size: 0.88rem;
+  }
+
+  .faq-panel {
+    padding: 0 10px;
+  }
+
+  .faq-panel-inner {
+    padding-bottom: 14px;
+    font-size: 0.84rem;
+  }
+}
