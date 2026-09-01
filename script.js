@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── 1. GLOBAL CONFIGURATION & CONSTANTS ─────────────────────────────────
   const CONFIG = {
     WHATSAPP_NUMBER: "2348168825118",
-    MOBILE_BREAKPOINT: 992,
+    MOBILE_BREAKPOINT: 1180,
     HEADER_OFFSET: 86,
     SCROLL_THRESHOLD: 30
   };

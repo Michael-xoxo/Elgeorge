@@ -129,6 +129,64 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
     display: none; /* Full CTA accessible inside mobile drawer */
   }
 
+  /* Mobile Header & Hamburger Toggle Precision */
+  .site-header .container.nav-container {
+    padding-left: max(clamp(14px, 4vw, 20px), env(safe-area-inset-left)) !important;
+    padding-right: max(clamp(14px, 4vw, 20px), env(safe-area-inset-right)) !important;
+    gap: 10px !important;
+  }
+
+  .brand-logo {
+    gap: 10px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-logo-img {
+    height: 38px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(0.92rem, 3.8vw, 1.05rem);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .brand-title span {
+    font-size: clamp(0.58rem, 2.2vw, 0.68rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-w);
+  }
+
+  .nav-right-group {
+    flex-shrink: 0;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .mobile-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .hero-section {
     padding-top: clamp(50px, 8vh, 85px);
     padding-bottom: clamp(60px, 8vh, 85px);
@@ -454,12 +512,13 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
 
   .mobile-drawer {
     width: 90vw;
-    padding: 75px 16px 30px 16px;
+    padding: clamp(20px, 4vh, 32px) 16px 30px 16px;
   }
 
   .mobile-nav-link {
-    font-size: 1rem;
-    padding: 6px 0;
+    font-size: 0.98rem;
+    min-height: 46px;
+    padding: 8px 12px;
   }
 
   .mobile-drawer-footer .btn {
@@ -484,21 +543,22 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
   }
 
   .brand-title {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
 
   .brand-logo-img {
-    height: 34px;
+    height: 32px;
   }
 
   .mobile-drawer {
-    width: 94vw;
-    padding: 70px 12px 24px 12px;
+    width: 95vw;
+    padding: clamp(16px, 3vh, 24px) 12px 24px 12px;
   }
 
   .mobile-nav-link {
     font-size: 0.92rem;
-    padding: 5px 0;
+    min-height: 44px;
+    padding: 8px 10px;
   }
 
   .hero-title {
