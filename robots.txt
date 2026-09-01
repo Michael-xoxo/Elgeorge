@@ -1,0 +1,10 @@
+# ==============================================================================
+# EL-GEORGE CONTRACTORS â€” ROBOTS.TXT
+# Premier Architectural Design & Luxury Construction | Abuja, Nigeria
+# ==============================================================================
+
+User-agent: *
+Allow: /
+
+# Sitemap Target
+Sitemap: https://elgeorge.vercel.app/sitemap.xml
