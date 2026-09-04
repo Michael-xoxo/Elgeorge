@@ -270,7 +270,15 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       // Ground-up luxury residential
       timeline = selectedScope === "compact" ? "7 - 10 Months" : selectedScope === "large" ? "14 - 18 Months" : "10 - 14 Months";
-      deliverables = "Full 3D Architecture + Ground-Up Build + Master Joinery";
+      if (district === "Bwari") {
+        deliverables = "Topographical Earthworks + Ground-Up Build + Deep Well & Civil Works";
+      } else if (district === "Gwarinpa") {
+        deliverables = "High-Density Luxury Build / Turnkey Duplex + Master Joinery";
+      } else if (district === "All-FCT") {
+        deliverables = "Complete FCT Mobilization + Turnkey Ground-Up Build + Master Joinery";
+      } else {
+        deliverables = "Full 3D Architecture + Ground-Up Build + Master Joinery";
+      }
       supervision = "Daniel George Direct Milestone Oversight";
       fcdaStatus = "Integrated FCDA Vetting & Stage Sign-offs";
     }
