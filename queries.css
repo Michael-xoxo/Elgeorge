@@ -131,6 +131,12 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
   }
+
+  /* Projects in Progress 2-Inlets 992px */
+  .active-inlets-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 /* ── 5. TABLETS PORTRAIT & LARGE MOBILES (Max-width: 768px) ─────────────── */
@@ -375,6 +381,38 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
     font-size: 0.82rem;
   }
 
+  /* Projects in Progress Dossier 768px */
+  .milestones-track {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .specs-table-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .dossier-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dossier-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dossier-action-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .dossier-action-group .btn,
+  .dossier-whatsapp-link {
+    width: 100%;
+    justify-content: center;
+  }
+
   .timeline-stepper::before {
     left: 20px;
   }
@@ -540,6 +578,68 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
     gap: 8px;
   }
 
+  /* Projects in Progress Dossier 480px */
+  .milestones-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dossier-tablist {
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .dossier-tab {
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .blueprint-frame {
+    min-height: 240px;
+    max-height: 320px;
+  }
+
+  /* Projects in Progress 2-Inlets 480px */
+  .inlet-card {
+    padding: 20px 16px;
+  }
+
+  .gateway-path-card {
+    padding: 18px 14px;
+  }
+
+  .inlet-specs-strip {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .inlet-blueprint-frame {
+    min-height: 180px;
+  }
+
+  /* Modal 480px */
+  .modal-dialog {
+    padding: 20px 16px;
+  }
+
+  .modal-specs-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .modal-media-slot {
+    min-height: 180px;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+  }
+
+  .active-field-pill-grid {
+    grid-template-columns: 1fr;
+  }
+
   .timeline-stepper::before {
     left: 18px;
   }
@@ -683,6 +783,54 @@ h1, h2, h3, h4, h5, h6, p, span, a, li, button, label {
 
   .spec-value {
     font-size: 0.8rem;
+  }
+
+  /* Projects in Progress Dossier 375px */
+  .dossier-card {
+    padding: 16px 12px;
+  }
+
+  .dossier-title {
+    font-size: 1.25rem;
+  }
+
+  .dossier-tablist {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .dossier-tab {
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+
+  .dossier-tab svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Projects in Progress 2-Inlets 375px */
+  .inlet-card {
+    padding: 18px 12px;
+  }
+
+  .inlet-title {
+    font-size: 1.25rem;
+  }
+
+  .gateway-title {
+    font-size: 1.05rem;
+  }
+
+  .modal-dialog {
+    padding: 16px 12px;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
   }
 }
 

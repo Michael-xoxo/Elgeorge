@@ -48,12 +48,34 @@
   --white-20: rgba(244, 247, 255, 0.20);
   --white-08: rgba(244, 247, 255, 0.08);
   --white-04: rgba(244, 247, 255, 0.04);
+  --white-05: rgba(244, 247, 255, 0.05);
 
   /* Borders & Dividers */
   --border-subtle: rgba(244, 247, 255, 0.08);
   --border-gold: rgba(212, 160, 23, 0.35);
   --border-gold-glow: rgba(240, 185, 42, 0.6);
   --border-card: 1px solid rgba(244, 247, 255, 0.12);
+
+  /* CAD & Projects in Progress Tokens */
+  --cad-navy: var(--navy-dark);
+  --cad-grid: rgba(244, 247, 255, 0.05);
+  --cad-line: var(--gold);
+  --cad-line-dim: rgba(212, 160, 23, 0.35);
+  --cad-line-faint: rgba(212, 160, 23, 0.18);
+  --cad-axis: var(--gold-w);
+  --cad-text: rgba(244, 247, 255, 0.75);
+  --cad-text-muted: rgba(244, 247, 255, 0.45);
+  --gold-glow-pulse: rgba(240, 185, 42, 0.6);
+  --gold-glow-pulse-ring: rgba(240, 185, 42, 0);
+  --gold-glow-pulse-base: rgba(240, 185, 42, 0.4);
+  --whatsapp-bg: rgba(37, 211, 102, 0.12);
+  --whatsapp-border: rgba(37, 211, 102, 0.35);
+  --blueprint-shadow: rgba(5, 13, 29, 0.8);
+  --blueprint-bar-bg: rgba(5, 13, 29, 0.7);
+  --success-bg: rgba(16, 185, 129, 0.08);
+  --success-border: rgba(16, 185, 129, 0.3);
+  --success-pill-bg: rgba(16, 185, 129, 0.2);
+  --modal-backdrop: rgba(5, 13, 29, 0.88);
 
   /* Status Colors */
   --success: #10B981;
@@ -420,11 +442,17 @@ p {
   gap: 12px;
 }
 
-.top-bar-left,
-.top-bar-right {
+.top-bar-left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.top-bar-right {
+  display: none;
 }
 
 .top-bar-item {
@@ -1384,6 +1412,1082 @@ p {
 .portfolio-consult-link:hover {
   color: var(--white);
 }
+
+/* ── 12B. PROJECTS IN PROGRESS INTERACTIVE DOSSIER ENGINE ───────────────── */
+.dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.dossier-card {
+  background: var(--navy-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3.5vw, 36px);
+  position: relative;
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.dossier-card:hover {
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Dossier Header */
+.dossier-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dossier-header-main {
+  max-width: 680px;
+}
+
+.dossier-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dossier-district-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--white-95);
+}
+
+.dossier-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: var(--gold-gradient-soft);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dossier-title {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.dossier-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dossier-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-w);
+}
+
+.status-dot-pulse {
+  width: 8px;
+  height: 8px;
+  background-color: var(--gold-w);
+  border-radius: 50%;
+  box-shadow: 0 0 0 var(--gold-glow-pulse-base);
+  animation: pulseGold 2s infinite;
+}
+
+@keyframes pulseGold {
+  0% {
+    box-shadow: 0 0 0 0 var(--gold-glow-pulse);
+  }
+  70% {
+    box-shadow: 0 0 0 8px var(--gold-glow-pulse-ring);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--gold-glow-pulse-ring);
+  }
+}
+
+.dossier-verified-stamp {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Dossier Tabs */
+.dossier-tablist {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  background: var(--navy-dark);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.dossier-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.dossier-tab {
+  flex: 1 1 0;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--white-70);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  min-height: 44px;
+}
+
+.dossier-tab:hover {
+  color: var(--white);
+  background: var(--white-05);
+}
+
+.dossier-tab.active,
+.dossier-tab[aria-selected="true"] {
+  background: var(--navy-surface-alt);
+  color: var(--gold-w);
+  border-color: var(--border-gold);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.dossier-tab svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Tab Panels & Viewport */
+.dossier-viewport {
+  position: relative;
+  min-height: 380px;
+}
+
+.dossier-panel {
+  display: block;
+  animation: fadeInPanel 0.25s ease forwards;
+}
+
+.dossier-panel[hidden] {
+  display: none !important;
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab 1: Blueprint Schematic */
+.blueprint-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 280px;
+  max-height: 440px;
+  background-color: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: inset 0 0 40px var(--blueprint-shadow);
+}
+
+.blueprint-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blueprint-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--blueprint-bar-bg);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  color: var(--white-70);
+}
+
+/* Tab 2: Groundwork Milestones */
+.milestones-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.milestones-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  position: relative;
+  padding-top: 12px;
+}
+
+.milestone-node {
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.milestone-node.completed {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.milestone-node.in-progress {
+  background: var(--gold-gradient-soft);
+  border-color: var(--gold-w);
+  box-shadow: 0 0 16px var(--gold-glow-subtle);
+}
+
+.milestone-node.upcoming {
+  opacity: 0.6;
+}
+
+.milestone-num {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.milestone-node.completed .milestone-num {
+  color: var(--success);
+}
+
+.milestone-node.in-progress .milestone-num {
+  color: var(--gold-w);
+}
+
+.milestone-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.milestone-status-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+}
+
+.milestone-node.completed .milestone-status-pill {
+  background: var(--success-pill-bg);
+  color: var(--success);
+}
+
+.milestone-node.in-progress .milestone-status-pill {
+  background: var(--gold-w);
+  color: var(--navy-dark);
+}
+
+.milestone-node.upcoming .milestone-status-pill {
+  background: var(--white-08);
+  color: var(--muted);
+}
+
+.engineering-field-note {
+  background: var(--navy-dark);
+  border-left: 3px solid var(--gold-w);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 16px 20px;
+}
+
+.field-note-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.field-note-desc {
+  font-size: 0.88rem;
+  color: var(--white-85);
+  line-height: 1.6;
+}
+
+/* Tab 3: Technical Specs */
+.specs-table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.spec-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--navy-surface-alt);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.spec-entry-key {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.spec-entry-val {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+}
+
+/* Dossier Footer & CTAs */
+.dossier-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dossier-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dossier-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--whatsapp-bg);
+  border: 1px solid var(--whatsapp-border);
+  border-radius: var(--radius-md);
+  color: var(--whatsapp);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.dossier-whatsapp-link:hover {
+  background: var(--whatsapp);
+  color: var(--white);
+}
+
+.dossier-whatsapp-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ── 12C. HOMEPAGE 2-INLET SECTION (PROJECTS IN PROGRESS) ──────────────── */
+.active-inlets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.inlet-card {
+  background: var(--navy-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-base);
+}
+
+.inlet-card:hover {
+  border-color: var(--border-gold);
+}
+
+/* Inlet 1: Spotlight */
+.inlet-spotlight-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.inlet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.inlet-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold-w);
+}
+
+.inlet-title {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.inlet-desc {
+  font-size: 0.88rem;
+  color: var(--white-70);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Progress Metric */
+.inlet-progress-block {
+  margin-bottom: 20px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.inlet-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+}
+
+.inlet-stage-label {
+  font-weight: 600;
+  color: var(--white-85);
+}
+
+.inlet-stage-pct {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--gold-w);
+}
+
+.inlet-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--navy-surface-alt);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.inlet-progress-fill {
+  height: 100%;
+  background: var(--gold-gradient);
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+
+/* Blueprint Frame in Spotlight */
+.inlet-blueprint-frame {
+  margin-bottom: 20px;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  max-height: 280px;
+}
+
+/* Specs strip */
+.inlet-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.inlet-spec-item {
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inlet-spec-key {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.inlet-spec-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--white);
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+.inlet-spotlight-action {
+  margin-top: auto;
+}
+
+/* Inlet 2: Gateway */
+.inlet-gateway {
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.gateway-path-card {
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  transition: all var(--transition-fast);
+}
+
+.gateway-path-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.gateway-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.gateway-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gateway-icon-box svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--gold-w);
+}
+
+.gateway-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-top: 4px;
+}
+
+.gateway-desc {
+  font-size: 0.85rem;
+  color: var(--white-70);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.gateway-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.76rem;
+}
+
+.live-sites-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--success-pill-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-full);
+  color: var(--success);
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.gateway-subtext {
+  color: var(--muted);
+}
+
+.trust-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-w);
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+/* ── 12D. MILESTONE ARCHITECTURAL INSPECTION MODAL (OPTION A) ─────────────── */
+.milestone-node.completed.interactive,
+.milestone-node.completed[role="button"] {
+  cursor: pointer;
+  position: relative;
+}
+
+.milestone-node.completed.interactive:hover,
+.milestone-node.completed[role="button"]:hover,
+.milestone-node.completed[role="button"]:focus-visible {
+  border-color: var(--gold-w);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--success-bg);
+  outline: none;
+}
+
+.inspect-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  transition: all var(--transition-fast);
+}
+
+.milestone-node.completed[role="button"]:hover .inspect-cue {
+  background: var(--gold-w);
+  color: var(--navy-dark);
+}
+
+.inspect-cue svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop.active,
+.modal-backdrop[aria-hidden="false"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-dialog {
+  background: var(--navy-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg), 0 0 40px var(--blueprint-shadow);
+  padding: 28px 32px;
+  position: relative;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-gold) var(--navy-dark);
+}
+
+.modal-backdrop.active .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  background: var(--border-gold);
+  border-radius: var(--radius-full);
+}
+
+.modal-dialog::-webkit-scrollbar-track {
+  background: var(--navy-dark);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.modal-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-verified-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-close-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus-visible {
+  border-color: var(--border-gold);
+  color: var(--gold-w);
+  outline: none;
+}
+
+.modal-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+/* Modal Media Slot (CAD Wireframe or Future Photo) */
+.modal-media-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: 340px;
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 40px var(--blueprint-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-media-slot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.modal-media-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Modal Specs Table */
+.modal-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-spec-entry {
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-spec-key {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.modal-spec-val {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--white);
+  font-family: var(--font-heading);
+}
+
+/* Modal Field Log */
+.modal-field-log {
+  background: var(--navy-dark);
+  border-left: 3px solid var(--gold-w);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.modal-field-log-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-field-log-desc {
+  font-size: 0.86rem;
+  color: var(--white-85);
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-signoff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* ── 12E. ACTIVE BUILD BADGES ON ABOUT & SERVICES ───────────────────────── */
+.service-proof-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  background: var(--navy-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  text-decoration: none;
+  margin-top: 14px;
+  transition: all var(--transition-fast);
+}
+
+.service-proof-badge:hover {
+  background: var(--gold-w);
+  color: var(--navy-dark);
+}
+
+.service-proof-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.active-field-card {
+  background: var(--navy-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  margin-top: 32px;
+}
+
+.active-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.active-field-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.active-field-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.active-field-pill-item {
+  background: var(--navy-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.active-field-pill-item:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.active-field-pill-district {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-w);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.active-field-pill-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.active-field-pill-stage {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+
 
 /* ── 13. CONCEPT-TO-KEYS 5-PHASE TIMELINE ───────────────────────────────── */
 .timeline-stepper {
